@@ -1,0 +1,8 @@
+15c15
+< INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 59050
+---
+> INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 50782
+70d69
+< INFO:asyncssh:[conn=0, chan=0] Channel closed
+71a71
+> INFO:asyncssh:[conn=0, chan=0] Channel closed
