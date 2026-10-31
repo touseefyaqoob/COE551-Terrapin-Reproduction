@@ -1,0 +1,33 @@
+15c15
+< INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 49528
+---
+> INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 52348
+48a49
+> INFO:asyncssh:[conn=0] Beginning auth for user attacker
+50,51d50
+< DEBUG:asyncssh:[conn=0] Received extension info
+< DEBUG:asyncssh:[conn=0]   global-requests-ok: 
+53,54c52
+< INFO:asyncssh:[conn=0] Beginning auth for user victim
+< DEBUG:__main__:User 'victim' has no authorized_keys file.
+---
+> DEBUG:__main__:User 'attacker' has no authorized_keys file.
+56,60c54,57
+< DEBUG:asyncssh:[conn=0] Remaining auth methods: keyboard-interactive,password
+< DEBUG:asyncssh:[conn=0] Trying keyboard-interactive auth
+< DEBUG:__main__:Validating password for user 'victim'.
+< DEBUG:__main__:Password for user 'victim' is correct.
+< INFO:asyncssh:[conn=0] Auth for user victim succeeded
+---
+> DEBUG:asyncssh:[conn=0] Trying password auth
+> DEBUG:__main__:Validating password for user 'attacker'.
+> DEBUG:__main__:Password for user 'attacker' is correct.
+> INFO:asyncssh:[conn=0] Auth for user attacker succeeded
+66c63
+< DEBUG:asyncssh:[conn=0, chan=0] Sending 34 data bytes
+---
+> DEBUG:asyncssh:[conn=0, chan=0] Sending 36 data bytes
+70d66
+< INFO:asyncssh:[conn=0, chan=0] Channel closed
+71a68
+> INFO:asyncssh:[conn=0, chan=0] Channel closed
