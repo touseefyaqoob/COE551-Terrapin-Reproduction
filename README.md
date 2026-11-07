@@ -1,9 +1,9 @@
-# COE 551: Terrapin Attack Reproduction (CVE-2023-48795)
+## COE 551: Terrapin Attack Reproduction
 
-**Team Members:** [Insert M1 Name], [Insert M2 Name], [Insert M3 Name]
+**Team Members:** Muhammad Touseef Yaqoob Bhatti (g202529590), Ramy Korim (), Ahmed Abdul Karim
 **Course:** COE 551 
 
-This repository contains the reproduction artifacts, offline benchmark logs, and analytical data for the Terrapin Attack (CVE-2023-48795). The project demonstrates how prefix truncation and sequence number manipulation can be used to silently downgrade SSH connection security or hijack sessions entirely. 
+This repository contains the reproduction artifacts, offline benchmark logs, and analytical data for the Terrapin Attack. The project demonstrates how prefix truncation and sequence number manipulation can be used to silently downgrade SSH connection security or hijack sessions entirely. 
 
 ## Repository Navigation & Presentation Logs
 
