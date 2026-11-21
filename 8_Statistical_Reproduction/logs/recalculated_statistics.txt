@@ -1,0 +1,67 @@
+=== Dataset Metadata ===
+File:             20231010_zgrab2_22_clean.acc.json
+SHA-256:          22030c71c23231896e38ddd9e60e479062ca2da315d8f369a6efe667076c2f34
+Scan Window:      2023-10-10T11:03:00+00:00 -> 2023-10-10T16:52:37+00:00
+Total Hosts:      15,164,217
+Status Breakdown: {'success': 14536612, 'unknown-error': 627605}
+
+=== Terrapin Vulnerability & Exploitability (kex.terrapin) ===
+Category                              Count   % of Total   % of Success
+------------------------------------------------------------------------
+vulnerable_supported             10,850,583       71.55%         74.64%
+exploitable_supported            10,315,817       68.03%         70.96%
+vulnerable_preferred              9,583,969       63.20%         65.93%
+exploitable_preferred             8,754,130       57.73%         60.22%
+
+=== Supported Encryption Modes (kex.supported_modes) ===
+Category                              Count   % of Total   % of Success
+------------------------------------------------------------------------
+ctr_etm                          10,685,112       70.46%         73.50%
+gcm                              10,450,591       68.92%         71.89%
+chacha20_poly1305                10,247,879       67.58%         70.50%
+ctr_eam                           4,260,070       28.09%         29.31%
+cbc_etm                           2,614,452       17.24%         17.99%
+cbc_eam                           1,592,470       10.50%         10.95%
+stream_eam                          782,935        5.16%          5.39%
+stream_etm                          222,437        1.47%          1.53%
+
+=== Preferred Encryption Modes (kex.preferred_modes) ===
+Category                              Count   % of Total   % of Success
+------------------------------------------------------------------------
+chacha20_poly1305                 8,739,960       57.64%         60.12%
+ctr_eam                           3,964,017       26.14%         27.27%
+gcm                               1,219,573        8.04%          8.39%
+ctr_etm                             828,299        5.46%          5.70%
+cbc_eam                             359,518        2.37%          2.47%
+cbc_etm                              14,170        0.09%          0.10%
+unknown                               2,196        0.01%          0.02%
+stream_etm                            1,540        0.01%          0.01%
+stream_eam                              573        0.00%          0.00%
+
+=== Top 10 Supported Cipher Families ===
+Category                              Count   % of Total   % of Success
+------------------------------------------------------------------------
+aes-ctr                          14,866,472       98.04%        102.27%
+aes-gcm                          10,450,629       68.92%         71.89%
+chacha20-poly1305                10,247,904       67.58%         70.50%
+aes-cbc                           4,069,607       26.84%         28.00%
+3des-cbc                          3,664,310       24.16%         25.21%
+blowfish-cbc                      2,943,721       19.41%         20.25%
+cast128-cbc                       2,705,475       17.84%         18.61%
+rc4                               1,005,377        6.63%          6.92%
+3des-ctr                            441,851        2.91%          3.04%
+twofish-cbc                         253,014        1.67%          1.74%
+
+=== Top 10 Preferred Cipher Families ===
+Category                              Count   % of Total   % of Success
+------------------------------------------------------------------------
+chacha20-poly1305                 8,739,985       57.64%         60.12%
+aes-ctr                           4,785,874       31.56%         32.92%
+aes-gcm                           1,219,599        8.04%          8.39%
+aes-cbc                             236,545        1.56%          1.63%
+3des-cbc                            109,485        0.72%          0.75%
+twofish-cbc                          25,071        0.17%          0.17%
+3des-ctr                              5,783        0.04%          0.04%
+other                                 2,669        0.02%          0.02%
+rc4                                   2,113        0.01%          0.01%
+blowfish-cbc                          2,072        0.01%          0.01%
