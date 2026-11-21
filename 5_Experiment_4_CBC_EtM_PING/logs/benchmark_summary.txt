@@ -1,0 +1,31 @@
+CBC-EtM PING benchmark summary
+
+Source: transcription of the completed-run terminal screenshot.
+This file is a summary, not a captured execution log.
+
+Command: bash scripts/bench-ext-downgrade.sh
+Working directory: ~/coe551/Terrapin-Artifacts
+Attack selection: 2 — CBC-EtM (Ping)
+Client selection: 1 — OpenSSH 9.5p1
+Server: OpenSSH 9.5p1
+Server port: 2200
+Proxy port: 2201
+Configured cipher: aes128-cbc
+Configured MAC: hmac-sha2-256-etm@openssh.com
+
+Completed attempts: 10000
+Benchmark-reported successes: 83
+Observed success percentage: 0.83%
+
+Recorded terminal result:
+[+] Progress: 10000 / 10000 connection attempts done
+[+] Benchmarking done: 83 out of 10000 connection attempts successful
+
+Success criterion in the inspected benchmark launcher:
+The final OpenSSH client-container log line contains "Permission denied".
+This indicates progression to authentication, not successful account login.
+
+Retention:
+The benchmark removes each client container after evaluating the trial.
+Server and proxy containers are also removed during final cleanup.
+Individual trial logs were not retained by this script.
