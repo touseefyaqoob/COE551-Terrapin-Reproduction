@@ -1,0 +1,67 @@
+/usr/local/lib/python3.12/site-packages/asyncssh/crypto/cipher.py:29: CryptographyDeprecationWarning: ARC4 has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.ARC4 and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  from cryptography.hazmat.primitives.ciphers.algorithms import AES, ARC4
+/usr/local/lib/python3.12/site-packages/asyncssh/crypto/cipher.py:30: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  from cryptography.hazmat.primitives.ciphers.algorithms import TripleDES
+/usr/src/app/simple_client.py:31: DeprecationWarning: There is no current event loop
+  asyncio.get_event_loop().run_until_complete(
+DEBUG:asyncio:Using selector: EpollSelector
+INFO:asyncssh:Opening SSH connection to 127.0.0.1, port 2201
+INFO:asyncssh:[conn=0] Connected to SSH server at 127.0.0.1, port 2201
+INFO:asyncssh:[conn=0]   Local address: 127.0.0.1, port 33768
+INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 2201
+DEBUG:asyncssh:[conn=0] Sending version SSH-2.0-AsyncSSH_2.13.2
+DEBUG:asyncssh:[conn=0] Received version SSH-2.0-AsyncSSH_2.13.2
+DEBUG:asyncssh:[conn=0] Requesting key exchange
+DEBUG:asyncssh:[conn=0]   Key exchange algs: curve25519-sha256,curve25519-sha256@libssh.org,curve448-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,ecdh-sha2-1.3.132.0.10,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group15-sha512,diffie-hellman-group16-sha512,diffie-hellman-group17-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256@ssh.com,diffie-hellman-group14-sha1,rsa2048-sha256,ext-info-c
+DEBUG:asyncssh:[conn=0]   Host key algs: rsa-sha2-256,rsa-sha2-512,ssh-rsa-sha224@ssh.com,ssh-rsa-sha256@ssh.com,ssh-rsa-sha384@ssh.com,ssh-rsa-sha512@ssh.com,ssh-rsa
+DEBUG:asyncssh:[conn=0]   Encryption algs: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+DEBUG:asyncssh:[conn=0]   MAC algs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1,hmac-sha256-2@ssh.com,hmac-sha224@ssh.com,hmac-sha256@ssh.com,hmac-sha384@ssh.com,hmac-sha512@ssh.com
+DEBUG:asyncssh:[conn=0]   Compression algs: none
+DEBUG:asyncssh:[conn=0] Received key exchange request
+DEBUG:asyncssh:[conn=0]   Key exchange algs: curve25519-sha256,curve25519-sha256@libssh.org,curve448-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,ecdh-sha2-1.3.132.0.10,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha256,diffie-hellman-group15-sha512,diffie-hellman-group16-sha512,diffie-hellman-group17-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256@ssh.com,diffie-hellman-group14-sha1,rsa2048-sha256,ext-info-s
+DEBUG:asyncssh:[conn=0]   Host key algs: rsa-sha2-256,rsa-sha2-512,ssh-rsa-sha224@ssh.com,ssh-rsa-sha256@ssh.com,ssh-rsa-sha384@ssh.com,ssh-rsa-sha512@ssh.com,ssh-rsa
+DEBUG:asyncssh:[conn=0]   Client to server:
+DEBUG:asyncssh:[conn=0]     Encryption algs: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+DEBUG:asyncssh:[conn=0]     MAC algs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1,hmac-sha256-2@ssh.com,hmac-sha224@ssh.com,hmac-sha256@ssh.com,hmac-sha384@ssh.com,hmac-sha512@ssh.com
+DEBUG:asyncssh:[conn=0]     Compression algs: zlib@openssh.com,none
+DEBUG:asyncssh:[conn=0]   Server to client:
+DEBUG:asyncssh:[conn=0]     Encryption algs: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+DEBUG:asyncssh:[conn=0]     MAC algs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1,hmac-sha256-2@ssh.com,hmac-sha224@ssh.com,hmac-sha256@ssh.com,hmac-sha384@ssh.com,hmac-sha512@ssh.com
+DEBUG:asyncssh:[conn=0]     Compression algs: zlib@openssh.com,none
+DEBUG:asyncssh:[conn=0] Beginning key exchange
+DEBUG:asyncssh:[conn=0]   Key exchange alg: curve25519-sha256
+DEBUG:asyncssh:[conn=0]   Client to server:
+DEBUG:asyncssh:[conn=0]     Encryption alg: chacha20-poly1305@openssh.com
+DEBUG:asyncssh:[conn=0]     MAC alg: chacha20-poly1305@openssh.com
+DEBUG:asyncssh:[conn=0]     Compression alg: none
+DEBUG:asyncssh:[conn=0]   Server to client:
+DEBUG:asyncssh:[conn=0]     Encryption alg: chacha20-poly1305@openssh.com
+DEBUG:asyncssh:[conn=0]     MAC alg: chacha20-poly1305@openssh.com
+DEBUG:asyncssh:[conn=0]     Compression alg: none
+DEBUG:asyncssh:[conn=0] Requesting service ssh-userauth
+DEBUG:asyncssh:[conn=0] Sending extension info
+DEBUG:asyncssh:[conn=0]   global-requests-ok: 
+DEBUG:asyncssh:[conn=0] Received extension info
+DEBUG:asyncssh:[conn=0]   server-sig-algs: chosen@attacker.com
+DEBUG:asyncssh:[conn=0] Completed key exchange
+DEBUG:asyncssh:[conn=0] Request for service ssh-userauth accepted
+INFO:asyncssh:[conn=0] Beginning auth for user victim
+DEBUG:asyncssh:[conn=0] Remaining auth methods: keyboard-interactive,password
+DEBUG:asyncssh:[conn=0] Preferred auth methods: gssapi-keyex,gssapi-with-mic,hostbased,publickey,keyboard-interactive,password
+DEBUG:asyncssh:[conn=0] Trying keyboard-interactive auth
+INFO:asyncssh:[conn=0] Auth for user victim succeeded
+DEBUG:asyncssh:[conn=0, chan=0] Set write buffer limits: low-water=16384, high-water=65536
+INFO:asyncssh:[conn=0, chan=0] Requesting new SSH session
+DEBUG:asyncssh:[conn=0, chan=0]   Initial recv window 2097152, packet size 32768
+DEBUG:asyncssh:[conn=0, chan=0]   Initial send window 2097152, packet size 32768
+INFO:asyncssh:[conn=0, chan=0]   Command: pwd
+DEBUG:asyncssh:[conn=0, chan=0] Received 34 data bytes
+INFO:asyncssh:[conn=0, chan=0] Received exit status 0
+INFO:asyncssh:[conn=0, chan=0] Received channel close
+DEBUG:asyncssh:[conn=0, chan=0] Reading from channel started
+INFO:asyncssh:[conn=0, chan=0] Channel closed
+INFO:asyncssh:[conn=0] Closing connection
+INFO:asyncssh:[conn=0] Sending disconnect: Disconnected by application (11)
+INFO:asyncssh:[conn=0] Connection closed
+Connecting to 127.0.0.1:2201 as victim
+Welcome to my SSH server, victim!
