@@ -1,0 +1,24 @@
+8,11c8,11
+< INFO:asyncssh:Opening SSH connection to 127.0.0.1, port 2200
+< INFO:asyncssh:[conn=0] Connected to SSH server at 127.0.0.1, port 2200
+< INFO:asyncssh:[conn=0]   Local address: 127.0.0.1, port 51060
+< INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 2200
+---
+> INFO:asyncssh:Opening SSH connection to 127.0.0.1, port 2201
+> INFO:asyncssh:[conn=0] Connected to SSH server at 127.0.0.1, port 2201
+> INFO:asyncssh:[conn=0]   Local address: 127.0.0.1, port 55030
+> INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 2201
+50,52d49
+< DEBUG:asyncssh:[conn=0] Remaining auth methods: keyboard-interactive,password
+< DEBUG:asyncssh:[conn=0] Preferred auth methods: gssapi-keyex,gssapi-with-mic,hostbased,publickey,keyboard-interactive,password
+< DEBUG:asyncssh:[conn=0] Trying keyboard-interactive auth
+60c57
+< DEBUG:asyncssh:[conn=0, chan=0] Received 34 data bytes
+---
+> DEBUG:asyncssh:[conn=0, chan=0] Received 36 data bytes
+67,68c64,65
+< Connecting to 127.0.0.1:2200 as victim
+< Welcome to my SSH server, victim!
+---
+> Connecting to 127.0.0.1:2201 as victim
+> Welcome to my SSH server, attacker!

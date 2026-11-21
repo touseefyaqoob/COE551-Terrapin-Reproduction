@@ -1,7 +1,7 @@
 15c15
-< INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 49528
+< INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 51060
 ---
-> INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 52348
+> INFO:asyncssh:[conn=0]   Peer address: 127.0.0.1, port 55442
 48a49
 > INFO:asyncssh:[conn=0] Beginning auth for user attacker
 50,51d50
@@ -27,7 +27,3 @@
 < DEBUG:asyncssh:[conn=0, chan=0] Sending 34 data bytes
 ---
 > DEBUG:asyncssh:[conn=0, chan=0] Sending 36 data bytes
-70d66
-< INFO:asyncssh:[conn=0, chan=0] Channel closed
-71a68
-> INFO:asyncssh:[conn=0, chan=0] Channel closed
