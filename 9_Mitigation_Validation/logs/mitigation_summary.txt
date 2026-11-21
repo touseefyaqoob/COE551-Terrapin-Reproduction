@@ -1,0 +1,45 @@
+================================================================
+[+] Running case1_96p1_direct
+    Client: terrapin-artifacts/openssh-client:9.6p1 | Server: terrapin-artifacts/openssh-server:9.6p1 | Proxy: no
+================================================================
+--- Key Client Observations (case1_96p1_direct) ---
+debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
+debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+debug1: Sending SSH2_MSG_EXT_INFO
+debug1: SSH2_MSG_EXT_INFO received
+debug3: kex_input_ext_info: extension server-sig-algs
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: SSH2_MSG_EXT_INFO received
+debug3: kex_input_ext_info: extension server-sig-algs
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+victim@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+--- Key Server Observations (case1_96p1_direct) ---
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+Connection closed by authenticating user victim 127.0.0.1 port 46178 [preauth]
+
+================================================================
+[+] Running case2_96p1_vs_96p1_poc
+    Client: terrapin-artifacts/openssh-client:9.6p1 | Server: terrapin-artifacts/openssh-server:9.6p1 | Proxy: yes
+================================================================
+--- Key Client Observations (case2_96p1_vs_96p1_poc) ---
+debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com
+debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+Disconnecting 127.0.0.1 port 2201: strict KEX violation: unexpected packet type 2 (seqnr 1)
+debug2: sshpkt_disconnect: sending SSH2_MSG_DISCONNECT: strict KEX violation: unexpected packet type 2 (seqnr 1)
+--- Key Server Observations (case2_96p1_vs_96p1_poc) ---
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+Received disconnect from 127.0.0.1 port 36240:2: strict KEX violation: unexpected packet type 2 (seqnr 1) [preauth]
+
+================================================================
+[+] Running case3_95p1_vs_96p1_poc
+    Client: terrapin-artifacts/openssh-client:9.5p1 | Server: terrapin-artifacts/openssh-server:9.6p1 | Proxy: yes
+================================================================
+--- Key Client Observations (case3_95p1_vs_96p1_poc) ---
+debug2: KEX algorithms: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+victim@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+--- Key Server Observations (case3_95p1_vs_96p1_poc) ---
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+
+[+] All 3 mitigation validation cases completed. Logs saved in: /home/touseef-yaqoob/COE551-Terrapin-Reproduction/9_Mitigation_Validation/logs
