@@ -1,0 +1,10 @@
+source      : logs-latest/logs-server-10.6p2/run_4_1_11.log
+run id      : run_4_1_11  (primitive_4=SndDecrease, n=1, library_11=PuTTY 0.85)
+server      : OpenSSH 10.6p2
+outcome     : EMPTY - Empty log (run produced no output)
+detail      : -
+evidence    : -
+strict-KEX abort: (none in this log)
+paper symbol : ? (ours) / (not evaluated in the paper) (README.md table)
+------------------------------------------------------------------------------
+

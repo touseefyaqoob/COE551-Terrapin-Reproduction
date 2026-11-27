@@ -1,0 +1,2 @@
+# Raw captures contain carriage-return progress bars; keep their bytes intact.
+*.log -text -diff

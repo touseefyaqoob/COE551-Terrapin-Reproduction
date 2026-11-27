@@ -1,0 +1,47 @@
+Terrapin C1 (sequence-number manipulation) - results derived from the logs
+==============================================================================
+
+Symbols are the ones used in Terrapin-Artifacts/README.md:
+  ✅  attack succeeds (client aborts / channel breaks; paper: attack succeeds)
+  R   client terminates on sequence rollover
+  T   client terminates on timeout
+  U   client terminates on an UNKNOWN/unexpected packet
+  -   not evaluated in the paper
+Extension for the new-server runs (not in the paper legend):
+  S   explicit / behavioural strict-KEX rejection
+  ?   connection reset or no client-visible reason (inconclusive from log)
+  *   closest paper symbol was used; see footnote in report.md
+
+### Ours vs paper README table, old implementations  (01-old-implementations--openssh-9.5p1-server)
+    cell = ours / paper
+
+Attack            PuTTY 0.79         OpenSSH 9.4p1      OpenSSH 9.5p1      Dropbear 2022.83   AsyncSSH 2.13.2    libssh 0.10.5      match
+-----------------------------------------------------------------------------------------------------------------------------------------
+C1 RcvIncrease    ✅ / ✅              ✅ / -              ✅ / ✅              ✅ / ✅              T* / ✅             ✅ / ✅              5/5
+C1 RcvDecrease    ✅ / ✅              R / -              R / R              ✅ / ✅              T / T              T / T              5/5
+C1 SndIncrease    ✅ / ✅              R / -              R / R              U / U              T / T              T* / T             5/5
+C1 SndDecrease    ✅ / ✅              R / -              R* / R             U / U              T / T              T* / T             5/5
+
+### Old implementations vs OpenSSH 9.5p1 server  (01-old-implementations--openssh-9.5p1-server)
+
+primitive     1:AsyncSSH 2.13.2   2:Dropbear 2022.83  3:libssh 0.10.5     4:OpenSSH 9.4p1     5:OpenSSH 9.5p1     6:PuTTY 0.79        
+--------------------------------------------------------------------------------------------------------------------------------------
+1 RcvIncrease T*                  ✅                   ✅                   ✅                   ✅                   ✅                   
+2 RcvDecrease T                   ✅                   T                   R                   R                   ✅                   
+3 SndIncrease T                   U                   T*                  R                   R                   ✅                   
+4 SndDecrease T                   U                   T*                  R                   R*                  ✅                   
+
+### New clients vs OpenSSH 9.5p1 (old) server  (02-new-clients--openssh-9.5p1-server)
+
+primitive     7:AsyncSSH 2.24.1   8:Dropbear 2026.94  9:libssh 0.12.2     10:OpenSSH 10.6p2   11:PuTTY 0.85       
+------------------------------------------------------------------------------------------------------------------
+1 RcvIncrease ✅                   ✅                   ✅                   ✅                   ✅                   
+
+### New clients vs OpenSSH 10.6p2 (new) server  (03-new-clients--openssh-10.6p2-server)
+
+primitive     7:AsyncSSH 2.24.1   8:Dropbear 2026.94  9:libssh 0.12.2     10:OpenSSH 10.6p2   11:PuTTY 0.85       
+------------------------------------------------------------------------------------------------------------------
+1 RcvIncrease S                   U                   S                   ?                   S                   
+2 RcvDecrease S                   U                   ?                   ?                   ?                   
+3 SndIncrease S                   U                   ?                   ?                   ?                   
+4 SndDecrease S                   U                   ?                   ?                   ?                   

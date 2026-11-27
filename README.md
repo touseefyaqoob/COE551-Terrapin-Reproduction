@@ -23,6 +23,7 @@ Every experiment folder follows a uniform layout containing a self-contained `re
 | 7 | [7_Experiment_6_Rogue_Session](7_Experiment_6_Rogue_Session/report.md) | AsyncSSH Rogue Session Attack (CVE-2023-46446) | AsyncSSH 2.13.2 client & server | Client connected as `victim`, server authenticated `attacker` (`Welcome to my SSH server, attacker!`) |
 | 8 | [8_Statistical_Reproduction](8_Statistical_Reproduction/report.md) | Scan pipeline validation & global table recalculation | `scan_util.py` + 15,164,217-host aggregate JSON | Exact sample diff (timestamps only); confirmed **71.55%** vulnerable supported, **57.73%** exploitable preferred |
 | 9 | [9_Mitigation_Validation](9_Mitigation_Validation/report.md) | Strict Key Exchange (`kex-strict`) countermeasure | OpenSSH 9.6p1 (patched) vs. 9.5p1 (vulnerable) | Bilateral 9.6p1 aborts immediately (`strict KEX violation: unexpected packet type 2`); unilateral 9.6p1 server remains vulnerable |
+| 10 | [10_C1_Old_vs_New_Comparison](10_C1_Old_vs_New_Comparison/report.md) | C1 sequence-number primitives: paper-era vs. latest libraries | AsyncSSH, Dropbear, libssh, OpenSSH, PuTTY (old & new versions) | All five current clients still break against the old 9.5p1 server; the 10.6p2 server rejects every captured C1 variant via strict KEX |
 
 ## 3. Key Findings for Demo Showcase
 
@@ -40,6 +41,11 @@ Every experiment folder follows a uniform layout containing a self-contained `re
 4. **Strict KEX Mitigation & Bilateral Deployment Requirement (Folder 9):**
    * Compiling OpenSSH 9.6p1 from the identical `impl/openssh/Dockerfile` proved that `kex-strict` deterministically aborts the ChaCha20-Poly1305 downgrade upon pre-`NEWKEYS` `SSH_MSG_IGNORE` injection (`unexpected packet type 2 (seqnr 1)`).
    * Testing a vulnerable 9.5p1 client against a patched 9.6p1 server confirmed that **both** endpoints must advertise `kex-strict` for protection to activate.
+
+5. **C1 Old-vs-New Implementation Comparison (Folder 10):**
+   * Re-deriving the paper's C1 table cell-by-cell from captured logs matched **5/5** evaluated cells for every primitive against the paper-era libraries.
+   * Every current client (AsyncSSH 2.24.1, Dropbear 2026.94, libssh 0.12.2, OpenSSH 10.6p2, PuTTY 0.85) still desynchronises against the old OpenSSH 9.5p1 server, because the server does not offer `kex-strict-s-v00@openssh.com`.
+   * Against the new OpenSSH 10.6p2 server, all captured C1 variants are rejected and no crypto-length error appears, confirming that **client upgrades alone are insufficient** and strict KEX must be negotiated by both peers.
 
 ## 4. Standard Folder Structure
 
